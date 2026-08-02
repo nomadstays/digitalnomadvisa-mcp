@@ -4,7 +4,7 @@ A Model Context Protocol (MCP) server exposing digital nomad visa data — searc
 
 Built with the official [ModelContextProtocol C# SDK](https://github.com/modelcontextprotocol/csharp-sdk) on ASP.NET Core 10, using the HTTP transport (`/mcp` endpoint via `MapMcp()`).
 
-This is a **read-only** view of the `nomadvisa` database. The database is owned and migrated by the [digitalnomadvisa](https://github.com/nomadstays/digitalnomadvisa) site (private repo) — this server does not run migrations or write data.
+This is a **read-only** view of the `nomadvisa-prod` database. The database is owned and migrated by the [digitalnomadvisa](https://github.com/nomadstays/digitalnomadvisa) site (private repo) — this server does not run migrations or write data.
 
 ## Tools
 
@@ -29,7 +29,7 @@ Server listens on `https://localhost:5xxx` (or set `ASPNETCORE_URLS`). MCP endpo
 Deployed via Docker to Coolify (Hetzner). Set `SQL_CONNECTION_STRING` as an environment variable in Coolify:
 
 ```text
-Server=tcp:<host>,<port>;Initial Catalog=nomadvisa;User ID=sa;Password=<password>;MultipleActiveResultSets=True;Encrypt=True;TrustServerCertificate=True;
+Server=tcp:<host>,<port>;Initial Catalog=nomadvisa-prod;User ID=sa;Password=<password>;MultipleActiveResultSets=True;Encrypt=True;TrustServerCertificate=True;
 ```
 
 Container listens on port 8080 (see `Dockerfile`).

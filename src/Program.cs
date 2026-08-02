@@ -42,7 +42,9 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseCors();
-app.MapMcp();
+app.UseDefaultFiles();
+app.UseStaticFiles();
+app.MapMcp("/mcp");
 app.MapGet("/health", () => Results.Ok(new { status = "ok", service = "digitalnomadvisa-mcp" }));
 
 app.Run();

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Digital Nomad Visa MCP Server</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+    line-height: 1.6;
+  }
+  h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
+  .subtitle { opacity: 0.7; margin-top: 0; margin-bottom: 2rem; }
+  h2 { font-size: 1.1rem; margin-top: 2.5rem; border-bottom: 1px solid currentColor; opacity: 0.9; padding-bottom: 0.3rem; }
+  code, pre {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: rgba(127,127,127,0.12);
+    border-radius: 4px;
+  }
+  code { padding: 0.1rem 0.35rem; }
+  pre { padding: 0.9rem 1rem; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
+  th, td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid rgba(127,127,127,0.25); vertical-align: top; }
+  th { font-size: 0.8rem; text-transform: uppercase; opacity: 0.6; }
+  tool-name { font-weight: 600; }
+  .params { font-size: 0.85rem; opacity: 0.8; }
+  footer { margin-top: 3rem; font-size: 0.85rem; opacity: 0.6; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+
+<h1>Digital Nomad Visa MCP Server</h1>
+<p class="subtitle">A Model Context Protocol server exposing digital nomad visa data for AI assistants.</p>
+
+<p>
+  This server lets AI assistants (Claude, ChatGPT, and other MCP-compatible clients) search and query
+  digital nomad visa requirements &mdash; by country, income requirement, or minimum stay length &mdash;
+  sourced from <a href="https://digitalnomadvisa.com">digitalnomadvisa.com</a>.
+</p>
+
+<h2>Connect</h2>
+<p>Add this server's MCP endpoint to your client:</p>
+<pre>https://mcp.digitalnomadvisa.com/mcp</pre>
+<p>Uses the standard MCP Streamable HTTP transport. No authentication required &mdash; all tools are read-only.</p>
+
+<h2>Available tools</h2>
+<table>
+  <thead>
+    <tr><th>Tool</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><tool-name>SearchByCountry</tool-name><div class="params">country: string</div></td>
+      <td>Partial-match visa search by country name.</td>
+    </tr>
+    <tr>
+      <td><tool-name>GetVisaBySlug</tool-name><div class="params">countrySlug: string</div></td>
+      <td>Full visa detail, including FAQs, by country slug.</td>
+    </tr>
+    <tr>
+      <td><tool-name>ListAllCountries</tool-name><div class="params">(no parameters)</div></td>
+      <td>Every country currently offering a digital nomad visa.</td>
+    </tr>
+    <tr>
+      <td><tool-name>SearchByMonthlyIncome</tool-name><div class="params">maxMonthlyIncome: number</div></td>
+      <td>Visas with a monthly income requirement at or below the given amount (USD).</td>
+    </tr>
+    <tr>
+      <td><tool-name>SearchByAnnualIncome</tool-name><div class="params">maxAnnualIncome: number</div></td>
+      <td>Visas with an annual income requirement at or below the given amount (USD).</td>
+    </tr>
+    <tr>
+      <td><tool-name>SearchByMinLength</tool-name><div class="params">minMonths: number</div></td>
+      <td>Visas that allow a stay of at least the given number of months.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Source</h2>
+<p>
+  Open source and public: <a href="https://github.com/nomadstays/digitalnomadvisa-mcp">github.com/nomadstays/digitalnomadvisa-mcp</a>.
+  Built with the official <a href="https://github.com/modelcontextprotocol/csharp-sdk">ModelContextProtocol C# SDK</a> on ASP.NET Core.
+</p>
+
+<footer>
+  <div><a href="/health">Health check</a></div>
+</footer>
+
+</body>
+</html>

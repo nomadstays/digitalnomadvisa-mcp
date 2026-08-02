@@ -1,0 +1,5 @@
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=<host>,<port>;Initial Catalog=nomadvisa;User ID=sa;Password=<password>;MultipleActiveResultSets=True;Encrypt=True;TrustServerCertificate=True;"
+  }
+}

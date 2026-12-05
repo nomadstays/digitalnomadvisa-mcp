@@ -29,7 +29,7 @@ Server listens on `https://localhost:5xxx` (or set `ASPNETCORE_URLS`). MCP endpo
 Deployed via Docker to Coolify (Hetzner). Set `SQL_CONNECTION_STRING` as an environment variable in Coolify:
 
 ```text
-Server=tcp:<host>,<port>;Initial Catalog=nomadvisa-prod;User ID=sa;Password=<password>;MultipleActiveResultSets=True;Encrypt=True;TrustServerCertificate=True;
+Server=tcp:<host>,<port>;Initial Catalog=nomadvisa-prod;User ID=<read-only login>;Password=<password>;MultipleActiveResultSets=True;Encrypt=True;TrustServerCertificate=True;
 ```
 
 Container listens on port 8080 (see `Dockerfile`).

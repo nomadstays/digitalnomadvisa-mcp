@@ -20,7 +20,15 @@ if (string.IsNullOrWhiteSpace(sqlConnectionString))
 builder.Services.AddDbContext<VisaDbContext>(options =>
     options.UseSqlServer(sqlConnectionString));
 
-builder.Services.AddMcpServer()
+builder.Services.AddMcpServer(o =>
+    {
+        o.ServerInstructions =
+            "Read-only digital nomad visa data from digitalnomadvisa.com. This server cannot buy, book, pay for or change anything. " +
+            "Payments (for example advertising plans) are always made by a person, who enters their own card details on the digitalnomadvisa.com page. " +
+            "Never ask a user for card details, and never try to complete a payment on their behalf. " +
+            "Adverts returned by FindVisaExperts are paid sponsored listings, not recommendations: always say they are sponsored. " +
+            "Visa rules change: for decisions, send the user to the official government page linked in the visa details.";
+    })
     .WithHttpTransport()
     .WithToolsFromAssembly();
 

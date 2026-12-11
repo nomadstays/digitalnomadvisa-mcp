@@ -11,6 +11,9 @@ public class VisaDbContext : DbContext
 
     public DbSet<DigitalNomadVisa> DigitalNomadVisas { get; set; } = null!;
     public DbSet<VisaFAQ> VisaFAQs { get; set; } = null!;
+    public DbSet<Advert> Adverts { get; set; } = null!;
+    public DbSet<AdvertCountry> AdvertCountries { get; set; } = null!;
+    public DbSet<Country> Countries { get; set; } = null!;
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -18,6 +21,14 @@ public class VisaDbContext : DbContext
 
         modelBuilder.Entity<DigitalNomadVisa>().ToTable("DigitalNomadVisas", "dbo");
         modelBuilder.Entity<VisaFAQ>().ToTable("VisaFAQs", "dbo");
+        modelBuilder.Entity<Country>().ToTable("Countries", "dbo");
+        modelBuilder.Entity<Advert>().ToTable("Adverts", "dbo");
+        modelBuilder.Entity<AdvertCountry>(e =>
+        {
+            e.ToTable("AdvertCountries", "dbo");
+            e.HasKey(x => new { x.AdvertId, x.CountryId });
+        });
+        modelBuilder.Entity<Advert>().HasMany(a => a.Countries).WithOne().HasForeignKey(c => c.AdvertId);
 
         modelBuilder.Entity<DigitalNomadVisa>()
             .Property(v => v.IncomeRequirement)

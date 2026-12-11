@@ -38,8 +38,14 @@ public sealed class VisaSearchTool
 
         if (visa == null) return null;
 
+        var hero = await db.Countries.Where(c => c.Slug == countrySlug).Select(c => c.HeroImage).FirstOrDefaultAsync();
+        var folder = System.Text.RegularExpressions.Regex.Replace(visa.Country.ToLowerInvariant(), @"\s", "");
+
         return new
         {
+            CountryPageUrl = $"https://www.digitalnomadvisa.com/country/{visa.CountrySlug}",
+            PhotoUrl = string.IsNullOrWhiteSpace(hero) ? null
+                : $"https://images.nomadstays.com/nomadstays/img/locations/{folder}/{Uri.EscapeDataString(hero)}?width=1200",
             visa.Country,
             visa.VisaName,
             visa.DurationMonths,
